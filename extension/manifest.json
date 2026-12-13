@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Scroll Checkpoints",
+  "version": "1.0.0",
+  "description": "Save and restore scroll-position checkpoints on any webpage. Offline, zero dependencies.",
+  "author": "moon440",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["scroll-checkpoints.user.js"],
+      "matches": ["http://*/*", "https://*/*", "file://*/*"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "scroll-checkpoints@moon440",
+      "strict_min_version": "115.0"
+    }
+  }
+}
