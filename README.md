@@ -34,6 +34,21 @@ Install for local use:
 
 ## Install (userscript)
 
+One-click install link (works in Violentmonkey, Greasemonkey, Tampermonkey):
+
+```
+https://raw.githubusercontent.com/moon440/scroll-checkpoints/main/scroll-checkpoints.user.js
+```
+
+Listed below Greasyfork once published (https://greasyfork.org/en/scripts/new):
+
+1. Press "Import a script", paste the raw URL above, or paste the file
+   contents directly.
+2. Set category, tick the license declaration, submit. Greasemonkey and
+   Violentmonkey users then install/search it from the Greasyfork directory.
+
+Manual:
+
 1. Install [Violentmonkey](https://violentmonkey.github.io/) (recommended) or
    Greasemonkey.
 2. Open `scroll-checkpoints.user.js` and copy its contents into a new script,
