@@ -4,7 +4,7 @@
 // @version      1.0.0
 // @description  Save and restore scroll-position checkpoints on any webpage. Offline, no dependencies, minimal resource use.
 // @author       moon440
-// @license      MIT
+// @license      GPL-3.0-or-later
 // @match        *://*/*
 // @match        file://*/*
 // @grant        GM_getValue
@@ -15,16 +15,20 @@
 // ==/UserScript==
 
 /*
-  Scroll Checkpoints — a userscript with no dependencies.
+  Scroll Checkpoints. A userscript with no dependencies.
+  Copyright (C) 2026 moon440
 
-  Storage: uses the manager's shared GM_* storage when available (checkpoints
-  visible across ALL sites in one list). Falls back to localStorage when the
-  script runs with @grant none — that fallback is per-origin, so each site
+  This program is free software: you can redistribute it and/or modify it
+  under the terms of the GNU General Public License, version 3. See LICENSE.
+
+  Storage: uses the manager's shared GM_* storage when available, so the
+  checkpoint list covers all sites. Falls back to localStorage when the
+  script runs with @grant none. That fallback is per-origin, so each site
   only sees its own checkpoints.
 
   Hotkeys:
     Alt+Shift+S  save a checkpoint at the current position (auto-named)
-    Alt+Shift+R  restore the last saved position / newest checkpoint
+    Alt+Shift+R  restore the last saved position or newest checkpoint
     Alt+Shift+L  open/close the checkpoint panel
   Also available from the extension manager's menu.
 */
@@ -406,7 +410,7 @@
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) {}
     ta.remove();
-    toast(ok ? 'JSON copied to clipboard' : 'Copy failed — storage key: ' + STORE);
+    toast(ok ? 'JSON copied to clipboard' : 'Copy failed. Storage key: ' + STORE);
   }
   function importJson() {
     var raw = window.prompt('Paste exported JSON:');

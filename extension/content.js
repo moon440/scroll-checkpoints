@@ -1,11 +1,16 @@
 /*
-  Scroll Checkpoints — extension loader (MV3, Chrome + Firefox).
+  Scroll Checkpoints. Extension loader for MV3 browsers (Chrome, Firefox).
+  Copyright (C) 2026 moon440
+
+  This program is free software: you can redistribute it and/or modify it
+  under the terms of the GNU General Public License, version 3. See LICENSE.
 
   Content scripts have no GM_* APIs, but chrome.storage.local is shared
-  across all origins — exactly the cross-site storage the userscript wants.
-  This adapter prefetches the store into a sync cache, then runs the
-  unmodified userscript with GM_* shims wired to that cache. One file
-  (scroll-checkpoints.user.js) serves script and extension alike.
+  across all origins, which gives the cross-site storage the userscript
+  expects. This adapter reads the stored blob once, then runs the unmodified
+  userscript with GM_* shims wired to that cache. The same
+  scroll-checkpoints.user.js file serves both the script managers and the
+  extension.
 */
 (async () => {
   'use strict';
@@ -24,7 +29,7 @@
     cache[k] = v;
     try { api.storage.local.set({ [k]: v }); } catch (e) {}
   };
-  const GM_registerMenuCommand = () => {}; // panel + hotkeys already cover it
+  const GM_registerMenuCommand = () => {}; // panel and hotkeys cover this
 
   let src;
   try {
